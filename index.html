@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的個人工具箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFCF6;
+      --ink: #3E3A39;
+      --muted: #7A7370;
+      --card: #FFFFFF;
+      --pink: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --green: #B9DAA5;
+      --border: 2.5px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Huninn', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#E8E0D5 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* 分類篩選列 */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 18px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* 工具卡片格線 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .card:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: var(--border);
+    }
+
+    .theme-green  { background: var(--green); }
+    .theme-pink   { background: var(--pink); }
+    .theme-blue   { background: var(--blue); }
+    .theme-yellow { background: var(--yellow); }
+
+    .card-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .card-tag {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #D8D0C5;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Personal Web Hub</span>
+      <h1>我的隨身工具箱</h1>
+      <p class="subtitle">集中管理自己做的靜態小工具，點選卡片即可開啟對應功能。</p>
+    </header>
+
+    <nav class="filters" id="filters" aria-label="功能分類"></nav>
+    <main class="grid" id="app-grid"></main>
+
+    <footer>Hosted on GitHub Pages · 修改 index.html 中的 APPS 陣列即可擴充</footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // 擴充區：未來只要把新 HTML 丟進 apps/ 並在這裡加一筆資料即可
+    // theme 可選：'green' | 'pink' | 'blue' | 'yellow'
+    // =========================================================
+    const APPS = [
+      {
+        title: '百岳紀錄 & 裝備輕量化',
+        desc: '追蹤百岳完登進度，並透過拖曳方式規劃睡眠、炊煮與隨身裝備重量。',
+        url: './apps/baiyue_gear_planner.html',
+        category: '登山',
+        icon: '🏔️',
+        theme: 'green',
+        newTab: false
+      },
+      {
+        title: '日本旅遊手冊',
+        desc: '行程表、航班住宿資訊、共同記帳與行前打包清單一站整合。',
+        url: './apps/travel_handbook.html',
+        category: '旅遊',
+        icon: '✈️',
+        theme: 'pink',
+        newTab: false
+      }
+      // 範例：之後新增其他工具時，取消下方註解即可
+      /*
+      ,{
+        title: '手沖咖啡沖煮紀錄',
+        desc: '記錄豆種、粉水比、水溫與風味筆記。',
+        url: './apps/coffee_log.html',
+        category: '生活',
+        icon: '☕',
+        theme: 'yellow',
+        newTab: false
+      }
+      */
+    ];
+
+    const filtersEl = document.getElementById('filters');
+    const gridEl = document.getElementById('app-grid');
+    let activeCategory = '全部';
+
+    function renderFilters() {
+      const categories = ['全部', ...new Set(APPS.map(app => app.category))];
+      filtersEl.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join('');
+
+      filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const list = activeCategory === '全部'
+        ? APPS
+        : APPS.filter(app => app.category === activeCategory);
+
+      gridEl.innerHTML = list.map(app => `
+        <a class="card"
+           href="${app.url}"
+           ${app.newTab ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+          <div class="card-top theme-${app.theme || 'blue'}">
+            <span class="card-icon">${app.icon || '🧩'}</span>
+            <span class="card-tag">${app.category}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${app.title}</h2>
+            <p class="card-desc">${app.desc}</p>
+            <div class="card-footer">
+              <span>${app.newTab ? '另開分頁開啟' : '前往使用'}</span>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
